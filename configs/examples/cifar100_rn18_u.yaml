@@ -1,0 +1,45 @@
+run_id: fourarm_c100_o1_s235524199_rn_u
+dataset: cifar100
+dataset_root: data
+n_experiences: 10
+seed: 235524199
+input_protocol: imagenet224
+train_holdout_per_class: 0
+deterministic: false
+component_probe: false
+save_checkpoint: false
+replay_deterministic_sampling: true
+replay_deterministic_update: true
+model:
+  backbone: resnet18_imagenet
+  num_classes: 100
+  pretrained: true
+train:
+  epochs: 20
+  batch_size: 64
+  lr: 0.005
+  head_lr: null
+  momentum: 0.9
+  weight_decay: 0.0
+  use_amp: true
+baseline:
+  mem_size: 2000
+  alpha: 0.1
+  beta: 0.5
+  distill_loss: mse
+  kl_temperature: 2.0
+  mse_mask: none
+  mse_denominator: full
+  parameter_norm_match: false
+  ce_on_seen_classes_only: false
+  current_ce_on_seen_classes_only: false
+runtime:
+  device: cuda:0
+  num_workers: 4
+metadata:
+  suite: four_arm
+  dataset: cifar100
+  order_id: 1
+  pipeline: rn
+  arm: u
+fixed_class_order_path: configs/class_orders/cifar100_order1.json
